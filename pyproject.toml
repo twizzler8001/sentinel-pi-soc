@@ -1,0 +1,12 @@
+[project]
+name = "sentinel-pi-soc"
+version = "1.0.0"
+description = "Local-first defensive authentication monitoring dashboard for Linux and Raspberry Pi"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {file = "LICENSE"}
+authors = [{name = "Sentinel contributors"}]
+dependencies = []
+
+[tool.unittest]
+start-directory = "tests"

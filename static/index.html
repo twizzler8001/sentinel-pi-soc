@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1220">
+  <meta name="description" content="Sentinel local-first host security monitoring dashboard">
+  <title>Sentinel — Security Operations</title>
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark">S</span><span>sentinel<small>HOST SECURITY</small></span></div>
+      <div class="side-label">WORKSPACE</div>
+      <div class="nav-item active"><span class="nav-icon">◈</span> Overview</div>
+      <div class="nav-item"><span class="nav-icon">⌁</span> Event stream</div>
+      <div class="nav-item"><span class="nav-icon">◎</span> Detections</div>
+      <div class="side-spacer"></div>
+      <div class="sidebar-note"><span class="pulse"></span><span>Local monitoring active</span></div>
+      <div class="side-foot">SENTINEL v1.0.0<br>LOCAL-FIRST · READ-ONLY</div>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <div class="crumb">Security / <strong>Overview</strong></div>
+        <div class="top-actions">
+          <span class="local-pill"><span class="pulse"></span> LOCAL INSTANCE</span>
+          <button class="icon-btn" id="refreshBtn" title="Refresh data" aria-label="Refresh data">↻</button>
+        </div>
+      </header>
+      <section class="intro">
+        <div>
+          <div class="eyebrow">SECURITY OPERATIONS CENTRE</div>
+          <h1>Security at a glance<span>.</span></h1>
+          <p>Host authentication activity, detection signals and system health — in one place.</p>
+        </div>
+        <a class="export-btn" href="/api/export/events.csv">↓ <span>Export events</span></a>
+      </section>
+      <div class="notice"><span class="notice-dot"></span><div><strong>Defensive monitoring only</strong><span>Sentinel reads local authentication logs. It never blocks addresses, changes firewall rules or attempts logins.</span></div></div>
+      <section class="metrics" aria-label="Security metrics">
+        <article class="metric-card"><div class="metric-head">EVENTS · ALL TIME <span class="metric-icon">⌁</span></div><div class="metric-value" id="eventsTotal">—</div><div class="metric-foot">Recorded in local database</div></article>
+        <article class="metric-card"><div class="metric-head">EVENTS · LAST 24H <span class="metric-icon">◷</span></div><div class="metric-value" id="events24h">—</div><div class="metric-foot">Recent authentication activity</div></article>
+        <article class="metric-card"><div class="metric-head">AUTH FAILURES · 24H <span class="metric-icon amber">⌁</span></div><div class="metric-value" id="failures24h">—</div><div class="metric-foot">Failed or invalid login events</div></article>
+        <article class="metric-card"><div class="metric-head">OPEN ALERTS <span class="metric-icon red">!</span></div><div class="metric-value" id="openAlerts">—</div><div class="metric-foot">Require human review</div></article>
+      </section>
+      <section class="content-grid">
+        <article class="panel alerts-panel">
+          <div class="panel-head"><div><div class="eyebrow">DETECTION ENGINE</div><h2>Recent alerts</h2></div><span class="count-chip" id="alertCount">0 OPEN</span></div>
+          <div id="alerts" class="alert-list"><div class="empty">Loading detections…</div></div>
+        </article>
+        <article class="panel health-panel">
+          <div class="panel-head"><div><div class="eyebrow">HOST TELEMETRY</div><h2>System health</h2></div><span class="live-tag"><span class="pulse"></span> LIVE</span></div>
+          <div class="health-list">
+            <div class="health-row"><span>CPU temperature</span><strong id="cpuTemp">—</strong></div>
+            <div class="health-row"><span>Memory available</span><strong id="memory">—</strong></div>
+            <div class="health-row"><span>Root disk free</span><strong id="disk">—</strong></div>
+            <div class="health-row"><span>1-minute load</span><strong id="load">—</strong></div>
+            <div class="health-row"><span>Uptime</span><strong id="uptime">—</strong></div>
+          </div>
+          <div class="collector-status" id="collectorStatus">Checking log sources…</div>
+        </article>
+      </section>
+      <section class="panel events-panel">
+        <div class="panel-head"><div><div class="eyebrow">AUDIT TRAIL</div><h2>Latest events</h2></div><span class="subtle-label">MOST RECENT FIRST</span></div>
+        <div class="table-wrap">
+          <table><thead><tr><th>TIME</th><th>EVENT</th><th>ACCOUNT</th><th>SOURCE ADDRESS</th><th>SEVERITY</th></tr></thead>
+          <tbody id="events"><tr><td colspan="5" class="empty">Loading events…</td></tr></tbody></table>
+        </div>
+      </section>
+      <footer><span>Sentinel · Local-first security monitoring</span><span>Events stay on this device unless you export them.</span></footer>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
