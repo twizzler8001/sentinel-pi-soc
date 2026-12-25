@@ -57,9 +57,14 @@ class EventStore:
             return int(row["n"])
     def create_alert(self,alert:dict[str,Any])->bool:
         with self._connect() as db:
-            cur=db.execute("""INSERT OR IGNORE INTO alerts
+            cur=db.execute("""INSERT INTO alerts
                 (created_at,last_seen,severity,title,description,remote_ip,event_count,status,dedupe_key)
-                VALUES (?,?,?,?,?,?,?,'open',?)""",
+                VALUES (?,?,?,?,?,?,?,'open',?)
+                ON CONFLICT(dedupe_key) DO UPDATE SET
+                    last_seen=excluded.last_seen,
+                    event_count=MAX(alerts.event_count,excluded.event_count),
+                    description=excluded.description,
+                    status='open'""",
                 tuple(alert[k] for k in ("created_at","last_seen","severity","title","description","remote_ip","event_count","dedupe_key")))
             return cur.rowcount==1
     def summary(self)->dict[str,Any]:

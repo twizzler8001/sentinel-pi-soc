@@ -44,6 +44,8 @@ def parse_auth_line(line: str, source: str = "unknown") -> dict[str, Any] | None
     if not cleaned:
         return None
     timestamp, body = _timestamp(cleaned)
+    if not re.search(r"\bsshd\b|\bpam_unix\b|\bsudo:", body, re.I):
+        return None
     event_type = severity = message = None
     username = remote_ip = None
 

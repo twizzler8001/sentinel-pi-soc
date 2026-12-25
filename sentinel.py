@@ -75,6 +75,8 @@ def main():
     print(f"Sentinel {__version__} listening at {url}")
     print(f"Database: {db_path}")
     print("Local-only mode: dashboard is not exposed to your network.")
+    if not args.no_browser:
+        threading.Timer(1.0, lambda: webbrowser.open(url)).start()
     try:
         server.serve_forever()
     except KeyboardInterrupt:

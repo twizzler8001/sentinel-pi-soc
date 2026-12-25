@@ -9,9 +9,9 @@ Python runtime: 3.13.5
 | Check | Result |
 |---|---|
 | Python compile check | PASS |
-| Unit/integration tests | PASS — 13 tests |
+| Unit/integration tests | PASS — 14 tests |
 | Authentication parser cases | PASS |
-| Repeated-failure detection threshold | PASS — alert created at five events |
+| Repeated-failure detection threshold | PASS — alert triggered at five events and event count refreshed at six |
 | SQLite event deduplication | PASS |
 | Alert acknowledgement | PASS |
 | Source offset persistence | PASS |
@@ -24,7 +24,7 @@ Python runtime: 3.13.5
 
 ## Test breakdown
 
-- 5 parser tests
+- 6 parser tests
 - 3 database/store tests
 - 1 detection-engine test
 - 4 dashboard/API integration tests
@@ -34,7 +34,7 @@ Command executed on the Raspberry Pi:
     python3 -m compileall -q sentinel.py sentinel tests
     python3 -m unittest discover -v
 
-Result: 13 tests ran, all passed, no failures or errors.
+Result: 14 tests ran, all passed, no failures or errors.
 
 ## Live host smoke test
 

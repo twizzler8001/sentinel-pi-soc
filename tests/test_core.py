@@ -24,6 +24,8 @@ class ParserTests(unittest.TestCase):
         self.assertNotIn("/usr/bin/id", event["message"])
     def test_unrelated_line_is_ignored(self):
         self.assertIsNone(parse_auth_line("kernel: CPU frequency changed", "test"))
+    def test_non_auth_service_is_ignored(self):
+        self.assertIsNone(parse_auth_line("app: Failed password for admin from 203.0.113.7", "test"))
 
 if __name__ == "__main__":
     unittest.main()
