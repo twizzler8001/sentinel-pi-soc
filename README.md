@@ -92,3 +92,10 @@ Version 1.0.0 — working prototype for defensive learning and local host visibi
 ## Acknowledgements
 
 Built and tested on a Raspberry Pi 5. This repository was developed with AI assistance; the project owner should review the implementation and be able to explain its behaviour before presenting or extending it.
+
+
+## Continuous integration
+
+GitHub Actions compiles the application and runs the test suite on Python 3.10, 3.11, 3.12 and 3.13 for pushes and pull requests. The initial published workflow run completed successfully across all four versions.
+
+![Tests](https://github.com/twizzler8001/sentinel-pi-soc/actions/workflows/tests.yml/badge.svg)

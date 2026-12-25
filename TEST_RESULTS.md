@@ -58,3 +58,10 @@ Demo mode uses a separate synthetic database. The dashboard page, summary endpoi
 Log visibility depends on the host's journald and authentication-log permissions. This prototype detects only a small set of authentication patterns and its threshold is heuristic. It is a learning and local visibility tool, not a production SIEM or intrusion-prevention product.
 
 AI assistance was used during development. The project owner should review and understand the implementation before presenting or extending it.
+
+
+## Hosted GitHub Actions
+
+Workflow run: https://github.com/twizzler8001/sentinel-pi-soc/actions/runs/51812486345
+
+Result: SUCCESS. Compile and unit-test steps passed on all four matrix versions: Python 3.10, 3.11, 3.12 and 3.13.
